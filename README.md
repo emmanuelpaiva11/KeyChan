@@ -1,103 +1,77 @@
 # KeyChan
 
-![KeyChan](images/hero.jpg)
+KeyChan is a small, custom-built keychain project centred around a colour e-paper display. The idea is simple: make a tiny device that can show useful bits of information on a screen that keeps its image even when the device is asleep.
 
-A pocket-sized **color e-paper keychain** powered by ESP32-C3. Update images, status, QR codes, or text wirelessly via BLE — with deep sleep delivering **weeks of battery life** on a 50mAh LiPo.
+I'm building the hardware from the PCB up. The current focus has been getting the display, XIAO ESP32-C3, buttons and battery connection onto a compact board. Firmware and the enclosure are the next big parts of the project.
 
-## Features
+> **Project status:** PCB design is in progress. The board has been routed and the latest KiCad DRC check showed 0 errors and 0 unconnected items, with 2 footprint/library warnings from intentional custom footprint edits. The design has not yet been manufactured or tested on physical hardware.
 
-- 🎨 **1.54" Color E-Paper** (400×400, SPI, partial refresh)
-- 🔋 **50mAh LiPo + USB-C charging** (TP4056)
-- 📱 **BLE GATT** — push images/text from phone/web
-- 😴 **Deep Sleep** — ~18µA standby, weeks of runtime
-- 🔧 **Custom PCB** — KiCad, 2-layer, compact
-- 📦 **3D-Printed Case** — Snap-fit, keyring hole, button cutouts
+## Current hardware
 
-## Hardware
+| Part | Current choice |
+|---|---|
+| Main controller | Seeed Studio XIAO ESP32-C3 |
+| Display | Waveshare 1.54-inch E-Paper Module (E), Spectra 6, SKU 35486 |
+| Display resolution | 240 × 240 |
+| Display module size | Approximately 48 × 33 mm |
+| Battery | 1S LiPo, 3.7 V nominal, 500 mAh, 253030 |
+| Battery connector | JST-PH 2.0 mm, 2-pin |
+| Controls | Two SMD tactile switches |
+| PCB | Custom two-layer board designed in KiCad |
 
-| Component | Part | Qty |
-|-----------|------|-----|
-| Display | GoodDisplay 1.54" Color SPI (GDEY0154D67) | 1 |
-| MCU | ESP32-C3 SuperMini | 1 |
-| Battery | 50mAh 3.7V LiPo (202030) | 1 |
-| Charging | TP4056 USB-C Module | 1 |
-| Buttons | Tactile Switch SMD | 2 |
-| PCB | Custom 2-layer (JLCPCB) | 1 |
-| Case | PLA Filament | ~5g |
+The battery specification is a design target. The charging and protection arrangement still needs to be checked against the final circuit and the battery's datasheet before the board is powered.
 
-## Firmware Architecture
+## PCB progress
 
-```
-┌─────────────────────────────────────────────┐
-│               FreeRTOS Tasks                │
-├─────────────┬─────────────┬─────────────────┤
-│  E-Paper    │    BLE      │     Sleep       │
-│  Task       │    Task     │     Task        │
-│  (SPI)      │  (GATT)     │  (Deep Sleep)   │
-└──────┬──────┴──────┬───────┴────────┬────────┘
-       │             │                │
-       ▼             ▼                ▼
-┌─────────────────────────────────────────────┐
-│           Framebuffer + NVS                 │
-│         (Images stored in flash)            │
-└─────────────────────────────────────────────┘
-```
+A lot of the recent work has been about making the parts fit together without making the board unnecessarily bulky.
 
-- **E-Paper Task:** Partial/full refresh, double-buffering
-- **BLE Task:** GATT server, image chunking (20-byte MTU)
-- **Sleep Task:** Deep sleep, wake on button press / BLE activity
-- **NVS Storage:** Persist last image across reboots
+- The XIAO ESP32-C3 is integrated into the custom PCB.
+- The display connection uses a custom row of nine SMD solder pads instead of a bulky board-mounted header. The plan is to bring the display cable to these pads and solder its stripped, tinned wires there.
+- The battery connector is on the back of the PCB so the battery connection can sit inside the enclosure.
+- Two tactile switches are placed near the board edge.
+- Four mounting holes have been added as a starting point. Their positions and diameter still need to be checked against the display's dimensioned mechanical drawing.
+- The board has been routed on two copper layers.
+- A custom KEYCHAN graphic has been added to the silkscreen. I used Inkscape to convert the lettering to paths before bringing the SVG into KiCad, which solved the issue where the graphics imported but the text did not.
 
-## Quick Start
+The latest DRC result is encouraging, but it is not the same as proving that the board is ready to order. Mechanical fit, cable pin mapping, power circuitry and clearances still need checking.
 
-### Hardware
-1. Assemble PCB (JLCPCB gerbers in `hardware/kicad/gerbers/`)
-2. Solder components (see BOM.csv for part numbers)
-3. 3D print case (`hardware/cad/keychan.stl`)
-4. Flash firmware (`idf.py flash`)
+## What I'm working on next
 
-### Software
-```bash
-# Clone with submodules
-git clone --recurse-submodules https://github.com/emmanuelpaiva11/KeyChan
-cd KeyChan
+1. Finish reviewing the PCB silkscreen and both board sides.
+2. Confirm the display mounting-hole measurements and cable wiring.
+3. Export the PCB as a STEP model and design the sandwich-style enclosure in FreeCAD.
+4. Check the battery pocket, connector space and component clearances.
+5. Reconcile the BOM with the actual schematic and selected parts.
+6. Start the ESP32-C3 firmware and test the display once the hardware is available.
+7. Run the final design checks before generating manufacturing files.
 
-# Build & flash (ESP-IDF)
-. $HOME/esp/esp-idf/export.sh
-idf.py build flash monitor
-```
+## Enclosure direction
 
-### BLE Usage
-- Connect via any BLE scanner (nRF Connect, WebBLE)
-- **Service UUID:** `0000ffe0-0000-1000-8000-00805f9b34fb`
-- **Write Characteristic:** `0000ffe1-0000-1000-8000-00805f9b34fb`
-- Send image data in chunks (see `docs/ble-protocol.md`)
+The current plan is a sandwich-style case:
 
-## Documentation
+1. A front bezel with a window for the e-paper display.
+2. The display module.
+3. The PCB.
+4. A protected space for the LiPo battery and its connector.
+5. A rear cover.
 
-| File | Description |
-|------|-------------|
-| `JOURNAL.md` | Daily build log (Forge requirement) |
-| `BOM.csv` | Complete Bill of Materials with LCSC links |
-| `docs/ble-protocol.md` | BLE GATT specification |
-| `docs/build-guide.md` | Assembly instructions |
-| `hardware/kicad/` | KiCad project files |
-| `hardware/cad/keychan.f3d` | Fusion 360 source |
-| `hardware/cad/keychan.step` | STEP file for manufacturing |
+The battery must have room without being squeezed or pressed against solder joints, sharp edges or screws.
 
-## Power
+## Repository layout
 
-| Mode | Current | Est. Runtime (50mAh) |
-|------|---------|----------------------|
-| Deep Sleep | ~18µA | **~300 days** |
-| BLE Advertising | ~500µA | ~100 days |
-| E-Paper Refresh | ~25mA (2s) | 200+ refreshes |
-| BLE Connected | ~2mA | ~1 day |
+- [PCB design progress](KeyChan/docs/pcb-design-progress-2026-12-13.md) — notes on the recent footprint, routing and silkscreen work.
+- [Hardware folder](KeyChan/hardware/) — current KiCad-related project files.
+- [Project journal](KeyChan/JOURNAL.md) — earlier project notes.
+- [BOM](KeyChan/BOM.csv) — older parts list; it still needs to be reconciled with the current hardware.
+- [Build guide](KeyChan/docs/build-guide.md) — older instructions; do not use it as the current assembly guide yet.
+- [BLE protocol notes](KeyChan/docs/ble-protocol.md) — an earlier protocol draft, not implemented or hardware-tested yet.
 
-## License
+## A note about older project files
 
-MIT — see `LICENSE`.
+Some of the original project notes describe a GoodDisplay 400 × 400 panel, an ESP32-C3 SuperMini, a 50 mAh battery and a TP4056 module. Those were earlier choices. The current design direction is the Waveshare 240 × 240 Spectra 6 module, XIAO ESP32-C3 and 500 mAh battery listed above.
+
+I'm keeping the earlier notes for project history, but they should not be treated as the current parts list or assembly instructions until they are updated.
 
 ---
 
-*Built for [Hack Club Forge](https://forge.hackclub.com) — T3 Project*
+Built as a Hack Club Forge project.
