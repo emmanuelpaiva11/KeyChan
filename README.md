@@ -35,30 +35,6 @@ The board is being kept compact while making room for the display connection, ba
 
 A clean DRC report is useful, but it does not prove that the board is electrically safe, mechanically compatible or ready to manufacture. The custom footprints, display wiring, power path, battery clearances and mounting geometry all need separate review.
 
-## Remaining work
-
-1. Verify the custom XIAO and display-interface footprints against the actual components.
-2. Confirm the display connector implementation, signal order and cable wiring.
-3. Verify the display mounting-hole positions and clearances using the manufacturer's mechanical drawing.
-4. Review the battery charging, protection and power circuitry against the selected battery's datasheet.
-5. Reconcile the BOM with the current schematic and exact orderable parts, including the external display and battery.
-6. Export the PCB as a STEP model and design the sandwich-style enclosure in FreeCAD.
-7. Check the battery pocket, connector space, component heights and all mechanical clearances.
-8. Develop and test the ESP32-C3 firmware, starting with basic controls and display communication.
-9. Run final electrical, mechanical and manufacturing checks before ordering the PCB.
-
-## Enclosure direction
-
-The planned enclosure is a sandwich-style assembly:
-
-1. Front bezel with a window for the e-paper display.
-2. E-paper display module.
-3. Custom PCB.
-4. Protected battery compartment with room for the connector and wires.
-5. Rear cover.
-
-The battery must not be compressed or pressed against solder joints, sharp edges, screws or other hard components. The enclosure dimensions will be finalized after the PCB and display fit are verified.
-
 ## Repository contents
 
 - [PCB design progress](KeyChan/docs/pcb-design-progress-2026-12-13.md) — notes on the recent footprint, routing and silkscreen work.
