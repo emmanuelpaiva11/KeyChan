@@ -1,10 +1,10 @@
 # KeyChan
 
-KeyChan is a small, custom-built keychain project centred around a colour e-paper display. The idea is simple: make a tiny device that can show useful bits of information on a screen that keeps its image even when the device is asleep.
+KeyChan is a compact, custom-built keychain centred around a colour e-paper display. The goal is to make a small device that can show useful information while using the display's ability to retain an image without continuous power.
 
-I'm building the hardware from the PCB up. The current focus has been getting the display, XIAO ESP32-C3, buttons and battery connection onto a compact board. Firmware and the enclosure are the next big parts of the project.
+I'm developing the hardware from the PCB up. The current design uses a Seeed Studio XIAO ESP32-C3, a Waveshare Spectra 6 e-paper module, two tactile buttons and a rechargeable LiPo battery.
 
-> **Project status:** PCB design is complete\. The board has been routed and the latest KiCad DRC check showed 0 errors and 0 unconnected items, with 2 footprint/library warnings from intentional custom footprint edits\. The design has not yet been manufactured or tested on physical hardware - ready for production.
+> **Project status:** The custom PCB has been routed and has passed the latest recorded KiCad DRC run with 0 errors and 0 unconnected items. Two footprint/library warnings were recorded for custom footprint edits. The board has not yet been manufactured or validated on physical hardware. Electrical, mechanical and manufacturing checks are still pending, so this is not yet a production-ready design.
 
 ## Current hardware
 
@@ -14,64 +14,43 @@ I'm building the hardware from the PCB up. The current focus has been getting th
 | Display | Waveshare 1.54-inch E-Paper Module (E), Spectra 6, SKU 35486 |
 | Display resolution | 240 × 240 |
 | Display module size | Approximately 48 × 33 mm |
-| Battery | 1S LiPo, 3.7 V nominal, 500 mAh, 253030 |
+| Battery target | 1S LiPo, 3.7 V nominal, 4.2 V fully charged, 500 mAh, 253030 (25 × 30 × 3 mm) |
 | Battery connector | JST-PH 2.0 mm, 2-pin |
 | Controls | Two SMD tactile switches |
 | PCB | Custom two-layer board designed in KiCad |
 
-The battery specification is a design target. The charging and protection arrangement still needs to be checked against the final circuit and the battery's datasheet before the board is powered.
+The battery details are the current design target, not a confirmed purchased part. The exact battery part number, protection details and maximum permitted charge current must be checked against its datasheet. The charging and power circuitry also need to be verified against the final schematic before connecting a battery.
 
-## PCB progress
+## PCB design and progress
 
-A lot of the recent work has been about making the parts fit together without making the board unnecessarily bulky.
+The board is being kept compact while making room for the display connection, battery and controls.
 
 - The XIAO ESP32-C3 is integrated into the custom PCB.
-- The display connection uses a custom row of nine SMD solder pads instead of a bulky board-mounted header. The plan is to bring the display cable to these pads and solder its stripped, tinned wires there.
-- The battery connector is on the back of the PCB so the battery connection can sit inside the enclosure.
-- Two tactile switches are placed near the board edge.
-- Four mounting holes have been added as a starting point. Their positions and diameter still need to be checked against the display's dimensioned mechanical drawing.
-- The board has been routed on two copper layers.
-- A custom KEYCHAN graphic has been added to the silkscreen. I used Inkscape to convert the lettering to paths before bringing the SVG into KiCad, which solved the issue where the graphics imported but the text did not.
+- The design includes a nine-signal interface for the external e-paper display module. The exact physical connector or solder-pad implementation and cable mapping must be confirmed against the latest PCB before fabrication.
+- The battery connector is placed on the back of the PCB so the battery can sit inside the enclosure.
+- Two tactile switches are positioned near the board edge.
+- Four mounting holes have been added provisionally. Their positions and diameter still need to be checked against the display's dimensioned mechanical drawing.
+- The board is routed on two copper layers.
+- A custom KEYCHAN graphic has been added to the silkscreen. The lettering was converted to paths in Inkscape before importing the SVG into KiCad.
 
-The latest DRC result is encouraging, but it is not the same as proving that the board is ready to order. Mechanical fit, cable pin mapping, power circuitry and clearances still need checking.
+A clean DRC report is useful, but it does not prove that the board is electrically safe, mechanically compatible or ready to manufacture. The custom footprints, display wiring, power path, battery clearances and mounting geometry all need separate review.
 
-## What I'm working on next
-
-1. Finish reviewing the PCB silkscreen and both board sides.
-2. Confirm the display mounting-hole measurements and cable wiring.
-3. Export the PCB as a STEP model and design the sandwich-style enclosure in FreeCAD.
-4. Check the battery pocket, connector space and component clearances.
-5. Reconcile the BOM with the actual schematic and selected parts.
-6. Start the ESP32-C3 firmware and test the display once the hardware is available.
-7. Run the final design checks before generating manufacturing files.
-
-## Enclosure direction
-
-The current plan is a sandwich-style case:
-
-1. A front bezel with a window for the e-paper display.
-2. The display module.
-3. The PCB.
-4. A protected space for the LiPo battery and its connector.
-5. A rear cover.
-
-The battery must have room without being squeezed or pressed against solder joints, sharp edges or screws.
-
-## Repository layout
+## Repository contents
 
 - [PCB design progress](KeyChan/docs/pcb-design-progress-2026-12-13.md) — notes on the recent footprint, routing and silkscreen work.
-- [Hardware folder](KeyChan/hardware/) — current KiCad-related project files.
-- [Project journal](KeyChan/JOURNAL.md) — earlier project notes.
-- [BOM](KeyChan/BOM.csv) — older parts list; it still needs to be reconciled with the current hardware.
-- [Build guide](KeyChan/docs/build-guide.md) — older instructions; do not use it as the current assembly guide yet.
-- [BLE protocol notes](KeyChan/docs/ble-protocol.md) — an earlier protocol draft, not implemented or hardware-tested yet.
+- [Hardware folder](KeyChan/hardware/) — KiCad-related project files and hardware resources currently in the repository.
+- [BOM](KeyChan/BOM.csv) — an older parts list; it is not yet the authoritative purchasing BOM for the current revision.
+- [Build guide](KeyChan/docs/build-guide.md) — earlier assembly notes; check against the current schematic and hardware before following them.
+- [BLE protocol notes](KeyChan/docs/ble-protocol.md) — an earlier protocol draft; it has not been implemented or hardware-tested.
 
-## A note about older project files
+## Earlier design choices
 
-Some of the original project notes describe a GoodDisplay 400 × 400 panel, an ESP32-C3 SuperMini, a 50 mAh battery and a TP4056 module. Those were earlier choices. The current design direction is the Waveshare 240 × 240 Spectra 6 module, XIAO ESP32-C3 and 500 mAh battery listed above.
+Some older project notes refer to a GoodDisplay 400 × 400 panel, an ESP32-C3 SuperMini, a 50 mAh battery and a TP4056 charging module. These were earlier design choices and do not describe the current hardware direction.
 
-I'm keeping the earlier notes for project history, but they should not be treated as the current parts list or assembly instructions until they are updated.
+The current design direction is the Waveshare 240 × 240 Spectra 6 module, XIAO ESP32-C3 and 500 mAh 1S LiPo target listed above. Older notes are retained as project history and should not be treated as current assembly or purchasing instructions without verification.
 
 ---
 
 Built as a Hack Club Forge project.
+
+[https://forge.hackclub.com/projects/5101](https://forge.hackclub.com/projects/5101)
