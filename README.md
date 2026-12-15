@@ -52,3 +52,5 @@ The current design direction is the Waveshare 240 × 240 Spectra 6 module, XIAO 
 ---
 
 Built as a Hack Club Forge project.
+
+[https://forge.hackclub.com/projects/5101](https://forge.hackclub.com/projects/5101)
