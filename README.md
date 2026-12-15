@@ -4,7 +4,7 @@ KeyChan is a small, custom-built keychain project centred around a colour e-pape
 
 I'm building the hardware from the PCB up. The current focus has been getting the display, XIAO ESP32-C3, buttons and battery connection onto a compact board. Firmware and the enclosure are the next big parts of the project.
 
-> **Project status:** PCB design is in progress. The board has been routed and the latest KiCad DRC check showed 0 errors and 0 unconnected items, with 2 footprint/library warnings from intentional custom footprint edits. The design has not yet been manufactured or tested on physical hardware.
+> **Project status:** PCB design is complete\. The board has been routed and the latest KiCad DRC check showed 0 errors and 0 unconnected items, with 2 footprint/library warnings from intentional custom footprint edits\. The design has not yet been manufactured or tested on physical hardware - ready for production.
 
 ## Current hardware
 
