@@ -6,6 +6,20 @@ I'm developing the hardware from the PCB up. The current design uses a Seeed Stu
 
 > **Project status:** The custom PCB has been routed and has passed the latest recorded KiCad DRC run with 0 errors and 0 unconnected items. Two footprint/library warnings were recorded for custom footprint edits. The board has not yet been manufactured or validated on physical hardware. Electrical, mechanical and manufacturing checks are still pending, so this is not yet a production-ready design.
 
+## Project visuals
+
+### Circuit schematic
+![KeyChan circuit schematic](visuals/image_2_schematic.png)
+
+### PCB layout
+![KeyChan PCB layout](visuals/image_3_pcb.png)
+
+### 3D board render
+![KeyChan 3D board render](visuals/image_4_display.png)
+
+### Reverse-side 3D render
+![KeyChan reverse-side 3D render](visuals/image_5_schematic.png)
+
 ## Current hardware
 
 | Part | Current choice |
