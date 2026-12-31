@@ -30,12 +30,12 @@ Evidence: [PCB](../hardware/KeyChan_v1_redesign.kicad_pcb), lines 1480–1622, 2
 
 ## Contradictions and reproducibility issues
 
-- J1 retains a through-hole-header library identifier, but the PCB implements nine 2×1.5mm SMD exposed pads at 2.54mm pitch, without paste apertures. The BOM header description is wrong. Cable attachment, mapping and strain relief are unspecified.
-- DS1 has `on_board yes` and no footprint/value/datasheet in the schematic, while the PCB has no DS1 footprint. The BOM says excluded and also lists EXT-DISPLAY: avoid buying the display twice.
+- J1 retains a through-hole-header library identifier, but the PCB implements nine 2×1.5mm SMD exposed pads at 2.54mm pitch, without paste apertures. The BOM now identifies J1 as a non-purchased PCB feature, not a header. Cable attachment, mapping and strain relief are unspecified.
+- DS1 has `on_board yes` and no footprint/value/datasheet in the schematic, while the PCB has no DS1 footprint. The BOM now uses a single DS1 purchase row; the former duplicate EXT-DISPLAY row has been removed.
 - R2, R3, R4 and C1 have reversed schematic pin/PCB pad numbering. These are nonpolar parts, so this is not a demonstrated electrical fault, but source parity is not clean.
 - XIAO footprint library identifiers differ in case. Project metadata references missing `my epaper display pcb.kicad_sch`; schematic and project basenames differ. Native schematic/PCB parity is not established.
 - No separate TP4056 exists in the current design. Obsolete local/generated SuperMini/TP4056 libraries are not validated parts and must not be reused.
-- The purchasing BOM lacks verified exact parts, direct links and USD costs. PCB and enclosure fabrication quotes are absent.
+- The [BOM sourcing pass](bom-sourcing.md) adds exact product links for seven of eight purchased component types, with proposed MPNs clearly distinguished from qualified fits. BAT1 still lacks an exact product link and qualification. USD costs, PCB and enclosure fabrication quotes are absent.
 - At the audited hardware revision, firmware and manufacturing/mechanical exports were absent. Firmware is now included, but there is still no Gerber/drill set, native mechanical assembly or STEP export.
 
 ## Verified geometry and missing fit data
@@ -81,7 +81,7 @@ Firmware target compilation and native debounce/scheduling/framebuffer/driver te
 | Requirement | Status | Evidence / gap |
 |---|---|---|
 | 1 Functional firmware in repository | Not hardware-tested | Firmware source integrated and target-build tested; physical operation not validated |
-| 2 Direct purchase link for every BOM item | FAIL | Purchasing identification incomplete |
+| 2 Direct purchase link for every BOM item | Incomplete | Seven of eight purchased component types linked; BAT1 unsourced. Fabrication/mechanical/termination purchases remain undefined; see [sourcing notes](bom-sourcing.md) |
 | 3 Quantities, unit and total USD costs | FAIL | Verified costs/totals absent |
 | 4 PCB and applicable printing costs | FAIL | Quotes absent; enclosure undefined |
 | 5 Committed Gerbers and drills | FAIL | No generated manufacturing set |

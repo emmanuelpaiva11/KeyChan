@@ -81,7 +81,7 @@ Even a clean DRC report would not establish electrical safety, mechanical fit or
 
 - [Audit and validation status](KeyChan/docs/forge-audit-2026-12-31.md) — connections, discrepancies, outstanding checks and all nine Forge criteria.
 - [Hardware folder](KeyChan/hardware/) — KiCad-related project files and hardware resources currently in the repository.
-- [BOM](KeyChan/BOM.csv) — an older parts list; it is not yet the authoritative purchasing BOM for the current revision.
+- [BOM](KeyChan/BOM.csv) — reconciled component inventory with direct product links for seven of eight purchasing types. The battery remains unsourced; proposed selections are not fit-qualified. See [sourcing notes and remaining gaps](KeyChan/docs/bom-sourcing.md).
 
 ## Earlier design choices
 
