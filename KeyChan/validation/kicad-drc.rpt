@@ -1,0 +1,24 @@
+** Drc report for KeyChan_v1_redesign.kicad_pcb **
+** Created on 2026-12-31T09:30:43 **
+** Report includes: Errors, Warnings **
+
+** Found 2 DRC violations **
+[lib_footprint_mismatch]: Footprint 'xiao_esp32c3' does not match copy in library 'xiao_esp32c3'
+    Local override; warning
+    @(170.2000 mm, 104.9875 mm): Footprint U1
+[lib_footprint_mismatch]: Footprint 'PinHeader_1x09_P2.54mm_Vertical' does not match copy in library 'Connector_PinHeader_2.54mm'
+    Local override; warning
+    @(137.5000 mm, 93.3400 mm): Footprint J1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,10 +1,30 @@
 # KeyChan
 
+![KeyChan custom PCB render](visuals/image_4_display.png)
+
+*Existing project CAD render, not a photograph or a fit-validated complete assembly.*
+
 KeyChan is a compact, custom-built keychain centred around a colour e-paper display. The goal is to make a small device that can show useful information while using the display's ability to retain an image without continuous power.
 
 I'm developing the hardware from the PCB up. The current design uses a Seeed Studio XIAO ESP32-C3, a Waveshare Spectra 6 e-paper module, two tactile buttons and a rechargeable LiPo battery.
 
-> **Project status:** The custom PCB has been routed and has passed the latest recorded KiCad DRC run with 0 errors and 0 unconnected items. Two footprint/library warnings were recorded for custom footprint edits. The board has not yet been manufactured or validated on physical hardware. Electrical, mechanical and manufacturing checks are still pending, so this is not yet a production-ready design.
+> **Project status:** Routed, but blocked before implementation and fabrication release. KiCad 10.0.2 reports 0 DRC errors, 2 footprint warnings and 0 unconnected pads; ERC reports 0 errors and 2 warnings, including an unconnected wire endpoint. These are not clean checks or proof of schematic/PCB parity. The board has not been manufactured or physically validated. See the retained [ERC](KeyChan/validation/kicad-erc.rpt) and [DRC](KeyChan/validation/kicad-drc.rpt) reports.
+
+## Audit and build status
+
+The [31 December audit and Forge checklist](KeyChan/docs/forge-audit-2026-12-31.md) records the actual GPIO map, battery divider, source discrepancies and required evidence. **Implementation is paused at the essential-information gate. Do not connect or charge a LiPo or order this PCB as a released design.**
+
+### Assembly
+
+A safe final assembly procedure is not available yet. J1 is nine exposed solder pads, not a fitted header; its cable termination and cavity mapping must be established first. The XIAO underside battery lands, exact protected battery charge rating/polarity, and display mounting/Z dimensions also require verification. Do not infer fit from the matching 48 × 33 mm board/module outline.
+
+### Firmware and flashing
+
+There is currently no functional firmware or build configuration in this repository. No compilation, flashing, button, display or battery-monitoring test has been performed. The [official Waveshare ESP32 example](https://github.com/waveshareteam/1.54inch_e-Paper_E/tree/c47e06cfe0e156e765216183837ad49ad8538c02/example/ESP32) is the driver reference, not a ready-to-flash KeyChan build: its default GPIOs differ. Build and flashing instructions will accompany the verified port; no unsupported `idf.py` command is presented as working.
+
+### Manufacturing and mechanical files
+
+The [KiCad source files](KeyChan/hardware/) are present. Gerbers, drills, editable enclosure assembly and STEP exports have not been generated or validated. The [BOM](KeyChan/BOM.csv) remains an identification list, not an approved purchasing BOM or complete USD budget.
 
 ## Project visuals
 
@@ -28,7 +48,7 @@ I'm developing the hardware from the PCB up. The current design uses a Seeed Stu
 | Display | Waveshare 1.54-inch E-Paper Module (E), Spectra 6, SKU 35486 |
 | Display resolution | 240 × 240 |
 | Display module size | Approximately 48 × 33 mm |
-| Battery target | 1S LiPo, 3.7 V nominal, 4.2 V fully charged, 500 mAh, 253030 (25 × 30 × 3 mm) |
+| Battery target | 1S LiPo, 3.7 V nominal, 4.2 V fully charged, 500 mAh, 253030 target; finished pack dimensions unverified |
 | Battery connector | JST-PH 2.0 mm, 2-pin |
 | Controls | Two SMD tactile switches |
 | PCB | Custom two-layer board designed in KiCad |
@@ -40,22 +60,21 @@ The battery details are the current design target, not a confirmed purchased par
 The board is being kept compact while making room for the display connection, battery and controls.
 
 - The XIAO ESP32-C3 is integrated into the custom PCB.
-- The design includes a nine-signal interface for the external e-paper display module. The exact physical connector or solder-pad implementation and cable mapping must be confirmed against the latest PCB before fabrication.
+- J1 implements the nine-pad external display interface as exposed solder pads, despite its inherited header library name. Cable mapping, attachment and strain relief remain unverified.
 - The battery connector is placed on the back of the PCB so the battery can sit inside the enclosure.
 - Two tactile switches are positioned near the board edge.
 - Four mounting holes have been added provisionally. Their positions and diameter still need to be checked against the display's dimensioned mechanical drawing.
 - The board is routed on two copper layers.
-- A custom KEYCHAN graphic has been added to the silkscreen. The lettering was converted to paths in Inkscape before importing the SVG into KiCad.
+- Custom KeyChan lettering is present on the silkscreen.
 
 A clean DRC report is useful, but it does not prove that the board is electrically safe, mechanically compatible or ready to manufacture. The custom footprints, display wiring, power path, battery clearances and mounting geometry all need separate review.
 
 ## Repository contents
 
-- [PCB design progress](KeyChan/docs/pcb-design-progress-2026-12-13.md) — notes on the recent footprint, routing and silkscreen work.
+- [Audit and validation status](KeyChan/docs/forge-audit-2026-12-31.md) — verified connections, discrepancies, resume conditions and all nine Forge criteria.
 - [Hardware folder](KeyChan/hardware/) — KiCad-related project files and hardware resources currently in the repository.
 - [BOM](KeyChan/BOM.csv) — an older parts list; it is not yet the authoritative purchasing BOM for the current revision.
-- [Build guide](KeyChan/docs/build-guide.md) — earlier assembly notes; check against the current schematic and hardware before following them.
-- [BLE protocol notes](KeyChan/docs/ble-protocol.md) — an earlier protocol draft; it has not been implemented or hardware-tested.
+- Earlier build-guide and BLE-protocol documents are absent from current main; BLE has not been implemented or hardware-tested.
 
 ## Earlier design choices
 
