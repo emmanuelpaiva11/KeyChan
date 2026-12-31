@@ -1,0 +1,2 @@
+# Keep imported CAM exports byte-identical to their originals.
+*.drl -text
