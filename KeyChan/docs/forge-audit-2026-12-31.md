@@ -35,7 +35,7 @@ Evidence: [PCB](../hardware/KeyChan_v1_redesign.kicad_pcb), lines 1480–1622, 2
 - R2, R3, R4 and C1 have reversed schematic pin/PCB pad numbering. These are nonpolar parts, so this is not a demonstrated electrical fault, but source parity is not clean.
 - XIAO footprint library identifiers differ in case. Project metadata references missing `my epaper display pcb.kicad_sch`; schematic and project basenames differ. Native schematic/PCB parity is not established.
 - No separate TP4056 exists in the current design. Obsolete local/generated SuperMini/TP4056 libraries are not validated parts and must not be reused.
-- The [BOM sourcing pass](bom-sourcing.md) adds exact product links for seven of eight purchased component types, with proposed MPNs clearly distinguished from qualified fits. BAT1 still lacks an exact product link and qualification. USD costs, PCB and enclosure fabrication quotes are absent.
+- The [BOM sourcing pass](bom-sourcing.md) adds exact product links for seven of eight purchased component types, with proposed MPNs clearly distinguished from qualified fits. BAT1 now has an owner-selected WLY402035 seller link, replacing the former 253030 target; battery qualification remains incomplete. USD costs, PCB and enclosure fabrication quotes are absent.
 - At the audited hardware revision, firmware and manufacturing/mechanical exports were absent. Firmware is now included, but there is still no Gerber/drill set, native mechanical assembly or STEP export.
 
 ## Verified geometry and missing fit data
@@ -81,7 +81,7 @@ Firmware target compilation and native debounce/scheduling/framebuffer/driver te
 | Requirement | Status | Evidence / gap |
 |---|---|---|
 | 1 Functional firmware in repository | Not hardware-tested | Firmware source integrated and target-build tested; physical operation not validated |
-| 2 Direct purchase link for every BOM item | Incomplete | Seven of eight purchased component types linked; BAT1 unsourced. Fabrication/mechanical/termination purchases remain undefined; see [sourcing notes](bom-sourcing.md) |
+| 2 Direct purchase link for every BOM item | Incomplete | All eight electronic component types have assigned links, including the owner-selected BAT1; battery qualification remains incomplete. Fabrication/mechanical/termination purchases remain undefined; see [sourcing notes](bom-sourcing.md) |
 | 3 Quantities, unit and total USD costs | FAIL | Verified costs/totals absent |
 | 4 PCB and applicable printing costs | FAIL | Quotes absent; enclosure undefined |
 | 5 Committed Gerbers and drills | FAIL | No generated manufacturing set |

@@ -1,8 +1,12 @@
 # KeyChan BOM sourcing — 31 December 2026
 
-Seven of eight purchased component types now have exact product links and manufacturer documentation. BAT1 has no verified matching product. This is **not** a complete purchasing release: battery qualification, physical fit, display termination, fabrication and mechanical integration remain open. Do not connect or charge a LiPo.
+All eight electronic component purchasing types now have assigned product links. Seven have linked manufacturer documentation; BAT1 is the owner-selected seller listing and remains unqualified. This is **not** a complete purchasing release: battery qualification, physical fit, display termination, fabrication and mechanical integration remain open. Do not connect or charge a LiPo.
 
 All web sources below were accessed **2026-12-31**. CONFIRMED means observed source/design identity, not tested hardware. CONDITIONAL means a proposed selection or incomplete integration qualification. UNRESOLVED means required evidence is missing. REJECTED means not a substitute for the locked requirement. No purchases were made; prices, availability, shipping and USD totals are not verified here.
+
+## Battery selection update
+
+The project owner selected [Lion Battery WLY402035](https://lionbattery.in/shop/drones-batteries/lipo-battery/single-cell-micro-lipo-battery/wly402035-1s-3-7v-500mah-lipo-battery-micro-rechargable-battery-pack/) as the final battery listing on 31 December 2026, replacing the earlier 253030 target. This decision supersedes the locked-target and missing-link statements in the historical research below: assigned electronic-component link coverage is now 8/8 types, 11/11 units. It does not establish hardware qualification. The listing describes 500 mAh, 3.7 V nominal and 4.2 V charging, with optional protection and custom connectors. Finished pack dimensions, protected factory-wired JST-PH configuration, polarity and allowable charging current still need confirmation. Do not connect or charge until qualified.
 
 ## Research questions
 
