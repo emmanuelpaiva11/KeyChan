@@ -1,96 +1,48 @@
 # KeyChan
 
-![KeyChan custom PCB render](visuals/image_4_display.png)
+A pocket-sized colour e-paper keychain built around the XIAO ESP32-C3. The display holds its last image without continuous display power.
 
-*Existing project CAD render, not a photograph or a fit-validated complete assembly.*
+![KeyChan PCB render](visuals/image_4_display.png)
 
-KeyChan is a compact, custom-built keychain centred around a colour e-paper display. The goal is to make a small device that can show useful information while using the display's ability to retain an image without continuous power.
+*PCB render—not an assembled prototype.*
 
-I'm developing the hardware from the PCB up. The current design uses a Seeed Studio XIAO ESP32-C3, a Waveshare Spectra 6 e-paper module, two tactile buttons and a rechargeable LiPo battery.
+## Hardware
 
-> **Work in progress:** The PCB is routed and the firmware builds for its target, but the design is not ready for fabrication or hardware use. KiCad 10.0.2 reports 0 DRC errors, 2 footprint warnings and 0 unconnected pads; ERC reports 0 errors and 2 warnings, including an unconnected wire endpoint. These are not clean checks or proof of schematic/PCB parity. The board has not been manufactured or physically validated. See the retained [ERC](KeyChan/validation/kicad-erc.rpt) and [DRC](KeyChan/validation/kicad-drc.rpt) reports.
+- **Controller:** Seeed Studio XIAO ESP32-C3
+- **Display:** Waveshare 1.54-inch e-Paper Module (E), Spectra 6, 240 × 240
+- **Controls:** two tactile buttons
+- **Battery selection:** WLY402035, 3.7 V, 500 mAh LiPo
+- **PCB:** 48 × 33 mm, two layers, designed in KiCad
 
-## Audit and build status
+[Bill of materials and component links](KeyChan/BOM.csv)
 
-The [31 December audit and Forge checklist](KeyChan/docs/forge-audit-2026-12-31.md) records the GPIO map, battery divider, source discrepancies and outstanding checks. **Do not connect or charge a LiPo, or order this PCB as a released design.**
+## Firmware
 
-### Assembly
+The demo displays text and six-colour swatches using Waveshare’s driver. MODE selects a page; ACTION queues an update. Updates have a 180-second cooldown, including a delay after startup.
 
-A safe final assembly procedure is not available yet. J1 is nine exposed solder pads, not a fitted header; its cable termination and cavity mapping must be established first. The XIAO underside battery lands, exact protected battery charge rating/polarity, and display mounting/Z dimensions also require verification. Do not infer fit from the matching 48 × 33 mm board/module outline.
+[Source, build and flashing instructions](KeyChan/firmware/README.md) · [Driver attribution](KeyChan/firmware/UPSTREAM.md)
 
-### Firmware and flashing
+## Project files
 
-The [firmware project](KeyChan/firmware/README.md) integrates a pinned subset of Waveshare’s official SKU35486 driver with KeyChan’s audited GPIO map. It renders an original text page and six-color test page, reads both debounced buttons, coalesces update requests, limits refreshes to at least 180 seconds after each completed attempt, and adds finite BUSY timeouts and USB serial diagnostics. The initial page waits 180 seconds after boot. MODE selects a page; ACTION requests an update.
+- [KiCad schematic and PCB](KeyChan/hardware/)
+- [Gerbers and drill files](KeyChan/manufacturing/gerbers/)
+- [Firmware](KeyChan/firmware/)
+- [BOM](KeyChan/BOM.csv)
 
-Build from the repository root using Arduino CLI and ESP32 core **3.3.11**:
+## Schematic and layout
 
-```powershell
-arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3:CDCOnBoot=default --warnings all --build-path KeyChan/firmware/.build/target KeyChan/firmware/KeyChanDemo
-```
+![Circuit schematic](visuals/image_2_schematic.png)
 
-USB CDC must be enabled because GPIO20/21 are display pins, not available for UART logging. See the [firmware README](KeyChan/firmware/README.md) for dependencies, conditional flashing instructions and operation, [upstream attribution](KeyChan/firmware/UPSTREAM.md), and [build/test report](KeyChan/validation/firmware-build.md).
+![PCB layout](visuals/image_3_pcb.png)
 
-Target compilation and native logic/driver tests have passed; no flashing or physical display/button test has been performed. READY means BUSY waits completed, not proof of a visible image or even a connected display. Battery metering, BLE, MCU deep sleep and daily/storage refresh automation are not implemented.
+![Reverse-side PCB render](visuals/image_5_schematic.png)
 
-### Manufacturing and mechanical files
+## Before building
 
-The [KiCad source files](KeyChan/hardware/) are present. Gerbers, drills, editable enclosure assembly and STEP exports have not been generated or validated. The [BOM](KeyChan/BOM.csv) remains an identification list, not an approved purchasing BOM or complete USD budget.
+This is an unbuilt prototype design, not a manufacturing release. Firmware has been compiled and host-tested, but not tested on hardware. Battery protection, charge limits and polarity, display wiring and mechanical fit still need verification; do not connect or charge the battery yet. The supplied Gerbers come from a PCB revision that differs from the committed KiCad board.
 
-## Project visuals
-
-### Circuit schematic
-![KeyChan circuit schematic](visuals/image_2_schematic.png)
-
-### PCB layout
-![KeyChan PCB layout](visuals/image_3_pcb.png)
-
-### 3D board render
-![KeyChan 3D board render](visuals/image_4_display.png)
-
-### Reverse-side 3D render
-![KeyChan reverse-side 3D render](visuals/image_5_schematic.png)
-
-## Current hardware
-
-| Part | Current choice |
-|---|---|
-| Main controller | Seeed Studio XIAO ESP32-C3 |
-| Display | Waveshare 1.54-inch E-Paper Module (E), Spectra 6, SKU 35486 |
-| Display resolution | 240 × 240 |
-| Display module size | Approximately 48 × 33 mm |
-| Battery target | 1S LiPo, 3.7 V nominal, 4.2 V fully charged, 500 mAh, 253030 target; finished pack dimensions unverified |
-| Battery connector | JST-PH 2.0 mm, 2-pin |
-| Controls | Two SMD tactile switches |
-| PCB | Custom two-layer board designed in KiCad |
-
-The battery details are the current design target, not a confirmed purchased part. The exact battery part number, protection details and maximum permitted charge current must be checked against its datasheet. The charging and power circuitry also need to be verified against the final schematic before connecting a battery.
-
-## PCB design and progress
-
-- The XIAO ESP32-C3 is integrated into the custom PCB.
-- J1 implements the nine-pad external display interface as exposed solder pads, despite its inherited header library name. Cable mapping, attachment and strain relief remain unverified.
-- The battery connector is placed on the back of the PCB so the battery can sit inside the enclosure.
-- Two tactile switches are positioned near the board edge.
-- Four mounting holes have been added provisionally. Their positions and diameter still need to be checked against the display's dimensioned mechanical drawing.
-- The board is routed on two copper layers.
-- Custom KeyChan lettering is present on the silkscreen.
-
-Even a clean DRC report would not establish electrical safety, mechanical fit or manufacturing readiness. The custom footprints, display wiring, power path, battery clearances and mounting geometry all need separate review.
-
-## Repository contents
-
-- [Audit and validation status](KeyChan/docs/forge-audit-2026-12-31.md) — connections, discrepancies, outstanding checks and all nine Forge criteria.
-- [Hardware folder](KeyChan/hardware/) — KiCad-related project files and hardware resources currently in the repository.
-- [BOM](KeyChan/BOM.csv) — reconciled component inventory with assigned product links for all eight electronic component purchasing types, including the owner-selected WLY402035 battery. Battery safety and proposed-part physical fit remain unqualified. See [sourcing notes and remaining gaps](KeyChan/docs/bom-sourcing.md).
-
-## Earlier design choices
-
-Some older project notes refer to a GoodDisplay 400 × 400 panel, an ESP32-C3 SuperMini, a 50 mAh battery and a TP4056 charging module. These were earlier design choices and do not describe the current hardware direction.
-
-The current design direction is the Waveshare 240 × 240 Spectra 6 module, XIAO ESP32-C3 and 500 mAh 1S LiPo target listed above. Older notes are retained as project history and should not be treated as current assembly or purchasing instructions without verification.
+Details: [hardware checks](KeyChan/docs/forge-audit-2026-12-31.md) · [component sourcing](KeyChan/docs/bom-sourcing.md) · [Gerber checks](KeyChan/manufacturing/gerbers/README.md) · [firmware tests](KeyChan/validation/firmware-build.md)
 
 ---
 
-Built as a Hack Club Forge project.
-
-[https://forge.hackclub.com/projects/5101](https://forge.hackclub.com/projects/5101)
+A [Hack Club Forge project](https://forge.hackclub.com/projects/5101).
