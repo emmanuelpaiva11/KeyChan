@@ -3,7 +3,7 @@
 Vendored from the official Waveshare repository, exact commit
 [c47e06cfe0e156e765216183837ad49ad8538c02](https://github.com/waveshareteam/1.54inch_e-Paper_E/tree/c47e06cfe0e156e765216183837ad49ad8538c02/example/ESP32),
 retrieved 2026-12-31. Target is **SKU35486 1.54inch e-Paper Module (E),
-240x240 E Ink Spectra 6**. No controller identity is asserted.
+240x240 E Ink Spectra 6**. The controller model has not been established.
 
 Only DEV_Config.cpp/.h, Debug.h, EPD_1in54e.cpp/.h and repository LICENSE
 are included under KeyChanDemo/src/waveshare. No upstream pictures, fonts,
@@ -28,7 +28,7 @@ Application additions (not upstream): original clipped 3x5 font/text renderer,
 28800-byte nibble framebuffer, debounced button demo, refresh scheduler,
 health logging, explicit sleep/exit and conservative failure cooldown.
 
-## Source-level verification (CONFIRMED, not hardware verification)
+## Driver behavior (source review only)
 
 Pinned EPD_1in54e.cpp functions Reset, Init, ReadBusyH, TurnOnDisplay, Sleep:
 reset LOW 20ms / HIGH 20ms then BUSY wait; Init 0xE9/0x01;
@@ -40,8 +40,8 @@ DEV_Config.cpp GPIO_Config drives PWR HIGH; Module_Exit drives PWR LOW
 and RST LOW. This control is not evidence of supply isolation: PCB VCC
 is directly wired to 3V3.
 
-References: exact file URLs are the commit tree above plus file basename;
-source functions/macros replace page/section numbers (not paginated).
+Source references are the files and functions named above in the pinned
+commit; these files are not paginated.
 Manufacturer [Specifications and Precautions](https://docs.waveshare.com/1.54inch_e-Paper_E#precautions),
 unversioned HTML, accessed 2026-12-31 (no pages), states:
 "it is recommended to allow a minimum refresh interval of 180 seconds"

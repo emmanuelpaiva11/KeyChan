@@ -8,11 +8,11 @@ KeyChan is a compact, custom-built keychain centred around a colour e-paper disp
 
 I'm developing the hardware from the PCB up. The current design uses a Seeed Studio XIAO ESP32-C3, a Waveshare Spectra 6 e-paper module, two tactile buttons and a rechargeable LiPo battery.
 
-> **Project status:** Routed; development firmware is implemented and target-build tested, but fabrication and hardware validation remain blocked. KiCad 10.0.2 reports 0 DRC errors, 2 footprint warnings and 0 unconnected pads; ERC reports 0 errors and 2 warnings, including an unconnected wire endpoint. These are not clean checks or proof of schematic/PCB parity. The board has not been manufactured or physically validated. See the retained [ERC](KeyChan/validation/kicad-erc.rpt) and [DRC](KeyChan/validation/kicad-drc.rpt) reports.
+> **Work in progress:** The PCB is routed and the firmware builds for its target, but the design is not ready for fabrication or hardware use. KiCad 10.0.2 reports 0 DRC errors, 2 footprint warnings and 0 unconnected pads; ERC reports 0 errors and 2 warnings, including an unconnected wire endpoint. These are not clean checks or proof of schematic/PCB parity. The board has not been manufactured or physically validated. See the retained [ERC](KeyChan/validation/kicad-erc.rpt) and [DRC](KeyChan/validation/kicad-drc.rpt) reports.
 
 ## Audit and build status
 
-The [31 December audit and Forge checklist](KeyChan/docs/forge-audit-2026-12-31.md) records the actual GPIO map, battery divider, source discrepancies and required evidence. **Off-device firmware development has resumed; electrical and mechanical release gates remain open. Do not connect or charge a LiPo or order this PCB as a released design.**
+The [31 December audit and Forge checklist](KeyChan/docs/forge-audit-2026-12-31.md) records the GPIO map, battery divider, source discrepancies and outstanding checks. **Do not connect or charge a LiPo, or order this PCB as a released design.**
 
 ### Assembly
 
@@ -67,8 +67,6 @@ The battery details are the current design target, not a confirmed purchased par
 
 ## PCB design and progress
 
-The board is being kept compact while making room for the display connection, battery and controls.
-
 - The XIAO ESP32-C3 is integrated into the custom PCB.
 - J1 implements the nine-pad external display interface as exposed solder pads, despite its inherited header library name. Cable mapping, attachment and strain relief remain unverified.
 - The battery connector is placed on the back of the PCB so the battery can sit inside the enclosure.
@@ -77,14 +75,13 @@ The board is being kept compact while making room for the display connection, ba
 - The board is routed on two copper layers.
 - Custom KeyChan lettering is present on the silkscreen.
 
-A clean DRC report is useful, but it does not prove that the board is electrically safe, mechanically compatible or ready to manufacture. The custom footprints, display wiring, power path, battery clearances and mounting geometry all need separate review.
+Even a clean DRC report would not establish electrical safety, mechanical fit or manufacturing readiness. The custom footprints, display wiring, power path, battery clearances and mounting geometry all need separate review.
 
 ## Repository contents
 
-- [Audit and validation status](KeyChan/docs/forge-audit-2026-12-31.md) — verified connections, discrepancies, resume conditions and all nine Forge criteria.
+- [Audit and validation status](KeyChan/docs/forge-audit-2026-12-31.md) — connections, discrepancies, outstanding checks and all nine Forge criteria.
 - [Hardware folder](KeyChan/hardware/) — KiCad-related project files and hardware resources currently in the repository.
 - [BOM](KeyChan/BOM.csv) — an older parts list; it is not yet the authoritative purchasing BOM for the current revision.
-- Earlier build-guide and BLE-protocol documents are absent from current main; BLE has not been implemented or hardware-tested.
 
 ## Earlier design choices
 

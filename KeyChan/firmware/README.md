@@ -1,9 +1,9 @@
 # KeyChan off-device firmware demo
 
-**Development only.** The user authorized firmware implementation/build, not
-hardware release. [Audit](../docs/forge-audit-2026-12-31.md) battery, cable,
-strapping, electrical and mechanical blockers remain. Do not connect/charge
-a battery, flash, or treat a successful build as physical validation.
+**Development only; tested off-device.** Battery, cable, boot-strapping,
+electrical and mechanical checks remain open in the
+[audit](../docs/forge-audit-2026-12-31.md). Do not connect or charge a battery.
+Flashing requires the bench checks below; a successful build is not physical validation.
 
 ## Target and wiring
 
@@ -28,15 +28,14 @@ See [UPSTREAM.md](UPSTREAM.md) for exact sources, license and modifications.
 
 J1.1=3V3, J1.2=GND: VCC is directly on 3V3. PWR is a control signal,
 **not a proven supply switch**. GPIO2/8/9 are strapping pins; physical reset/
-boot testing with the attached module is required. Existing board use of
-2/8 is retained, not newly certified or claimed safe. No GPIO is duplicated;
+boot testing with the attached module is required. The firmware retains the board’s use of GPIO2/8; their boot behavior is untested. No GPIO is duplicated;
 flash/internal pins are not assigned. No Wi-Fi/ADC2 usage. GPIO3 ADC is
 intentionally unused: no battery calibration, SoC, charging or battery-safety
 claims. GPIO20/21 are display pins, so serial logs require **USB CDC**;
 do not use Serial0/UART or attach a UART adapter to those pins.
 
-Mapping status: CONFIRMED as static audited intent, CONDITIONAL on physical
-wiring. Source: audit Actual board connections (PCB lines 1480-1622,
+This map was checked against the design files, not physical wiring.
+Sources: audit “Actual board connections” (PCB lines 1480-1622,
 2615-2694, 3510-3529; schematic U1 lines 4247-4381 and literal symbol pin names at 1840-2085) and installed core
 3.3.11 variants/XIAO_ESP32C3/pins_arduino.h.
 Primary [Seeed Pin Map / Strapping Pins](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/)
@@ -46,10 +45,8 @@ not been performed by this firmware work.
 
 ## Reproducible build (PowerShell, repository root)
 
-Existing tools were reused without installation or configuration changes.
-Install the exact core in your own development environment if absent using
-Arduino's documented board-manager procedure; do not change a working
-shared environment just to match this example.
+Install ESP32 core 3.3.11 if needed, using Arduino's documented
+board-manager procedure.
 
 ~~~powershell
 arduino-cli version
@@ -63,12 +60,12 @@ native tests and unperformed hardware checks. The source also rejects a
 wrong board or disabled USB CDC. No external Arduino libraries are needed.
 Build output stays in the firmware-local ignored .build directory.
 
-## Flashing: conditional instructions, NOT executed
+## Flashing (not yet tested)
 
-Only after a responsible human operator verifies the applicable cable,
-polarity, supply and boot-loading electrical checks and authorizes a controlled
-USB-powered bench test (battery disconnected), identify the real XIAO USB CDC
-port via arduino-cli board list. Software review does not establish electrical safety.
+Before flashing, the operator must verify the cable, polarity, supply and
+boot-loading electrical checks and authorize a controlled USB-powered bench
+test with the battery disconnected. Software review does not establish
+electrical safety. Identify the real XIAO USB CDC port via arduino-cli board list.
 Then use (replace VERIFIED_PORT, do not copy it literally):
 
 ~~~powershell
@@ -81,7 +78,7 @@ No upload, serial port opening or hardware connection was performed here.
 ## Operation
 
 - Initial original text boot page is queued **after 180 seconds**, not
-  immediately. This conservative quarantine also covers rapid MCU reset
+  immediately. This delay also covers rapid MCU reset
   while the display retains its previous refresh state.
 - MODE selects one of two pages (text / six-color swatches); ACTION requests
   one update. Serial logs show selected page, queue and health. Pending
@@ -137,15 +134,14 @@ command/payload stream and rollover inside the BUSY timeout itself. This is
 component coverage only: application-level startup/failure cleanup is not
 executed by the host tests.
 
-## Trade-offs and release status
+## Remaining hardware checks
 
-| Decision | Pros | Cons | Alternative | Recommendation |
-|---|---|---|---|---|
-| Small official driver subset | exact SKU, auditable | blocking software SPI | unrelated generic library | retain exact driver until bench verified |
-| 180s end-to-next-start + boot delay | conservative failures/reset handling | slow interaction | persistent timestamp/RTC | retain for first safe bench test |
-| Awake MCU, no ADC | fewer unverified power assumptions | not low-power wearable firmware | qualified sleep/ADC later | defer until hardware gates close |
+The official driver subset uses blocking software SPI. The 180-second
+cooldown makes interaction slow, and the awake MCU is not a low-power
+wearable implementation. Sleep and ADC work are deferred until the hardware
+checks are complete.
 
-CONFIRMED: source integration and documented automated checks only.
-UNRESOLVED: actual module reset/BUSY/PWR response, image correctness, USB logs,
-button feel, boot/loading, battery/cable/thermal/mechanical release. No
-physical test, board modification, efuse change or flash was performed.
+Module reset/BUSY/PWR response, image correctness, USB logs, button feel,
+boot/loading, battery and cable safety, thermal behavior and mechanical fit
+remain untested. No physical test, board modification, efuse change or flash
+was performed.

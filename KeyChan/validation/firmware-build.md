@@ -1,9 +1,9 @@
-# KeyChan firmware: final build and test report
+# KeyChan firmware build and test report
 
-Date: 2026-12-31. Status: CONFIRMED off-device target compilation and host
-component tests; physical operation remains UNRESOLVED.
+2026-12-31 — Target compilation and host component tests passed.
+All testing was off-device; physical operation has not been validated.
 
-## Tools reused
+## Tool versions
 
 | Tool | Verified version |
 |---|---|
@@ -12,8 +12,6 @@ component tests; physical operation remains UNRESOLVED.
 | Target compiler | riscv32-esp-elf-g++ 14.2.0, crosstool-NG esp-14.2.0_20260121 |
 | Host toolset | MSVC, installed 14.44.35207 directory; cl.exe product version 14.44.35229.0 |
 | Host developer environment | Visual Studio 2022 Community 17.14.41 |
-
-No tool installation or shared configuration changes were required.
 
 ## Final target build
 
@@ -24,7 +22,7 @@ arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3:CDCOnBoot=default --warnings
 if ($LASTEXITCODE -ne 0) { throw "Target build failed" }
 ~~~
 
-CONFIRMED final corrected-source result: **TARGET_EXIT=0**.
+Final build result: **TARGET_EXIT=0**.
 
 - Program storage: **304148 bytes**, 23% of 1310720 bytes.
 - Global RAM: **42912 bytes**, 13% of 327680 bytes.
@@ -56,8 +54,8 @@ cl /nologo /EHsc /std:c++17 /W4 /Fe:.build\host\core_tests.exe /Fo:.build\host\c
 The executed command initialized the existing environment with
 C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvars64.bat
 then used the strict && chain above. Every compilation and test must succeed
-before the next runs. CONFIRMED result: **HOST_CHAIN_EXIT=0**, both freshly
-compiled test executables PASS. Host warning C4505 is the same preserved
+before the next runs. Result: **HOST_CHAIN_EXIT=0**; both freshly
+compiled test executables passed. Host warning C4505 is the same preserved
 upstream unused helper. Evidence: firmware/.build/host/qa-tests.log, with
 output also retained in the durable raw log.
 
@@ -83,7 +81,7 @@ output also retained in the durable raw log.
   and asserts unsigned elapsed time equals 60000ms. The earlier setup wrapped
   before entering the wait and did not establish this coverage.
 
-LIMIT: component tests do not execute application-level startup/failure
+These component tests do not execute application-level startup/failure
 cleanup, GPIO electrical behavior, software-SPI timing, physical buttons or
 the real panel. Host mocks supplement, never replace, the actual target build.
 
@@ -100,16 +98,16 @@ Pin remapping and bounded result-bearing driver API are documented separately.
 Manufacturer [Precautions](https://docs.waveshare.com/1.54inch_e-Paper_E#precautions)
 (unversioned HTML, accessed 2026-12-31, no page numbers) recommends a minimum
 180-second refresh interval. Firmware uses 180 seconds after completion of
-an attempt, including partial failures, plus startup quarantine. This is an
+an attempt, including partial failures, plus a startup delay. This is an
 application guideline, not an absolute maximum or DC electrical rating.
 
 Startup sleep is best effort: RST may be LOW when sent, so controller receipt
-and state are UNKNOWN. PWR control is not proven supply isolation; VCC is
+and state are unknown. PWR control is not proven supply isolation; VCC is
 wired directly to 3V3. Stuck-HIGH BUSY is not diagnosed; READY does not prove
 a connected display or visible image. No controller identity is asserted.
 
-UNRESOLVED: wiring/cable/polarity, boot strapping GPIO2/8/9, physical display
-response, battery/charging/thermal safety and mechanical release. No flashing,
+Wiring, cable mapping, polarity, GPIO2/8/9 boot strapping, display response,
+battery/charging/thermal safety and mechanical fit remain untested. No flashing,
 hardware test, battery connection or efuse operation was performed. No ADC,
 state-of-charge, BLE, deep-sleep or assembled-power claim is made. Daily and
 storage refresh procedures are not automated. Applicable electrical checks
