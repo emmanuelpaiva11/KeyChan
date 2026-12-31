@@ -1,0 +1,2 @@
+# Preserve upstream line endings for byte-level provenance checks.
+KeyChanDemo/src/waveshare/* -text

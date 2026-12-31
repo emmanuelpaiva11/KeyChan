@@ -1,8 +1,8 @@
 # KeyChan Forge audit — 31 December 2026
 
-## Decision: STOP before implementation and fabrication release
+## Decision: STOP hardware release; off-device firmware development resumed
 
-Essential electrical and mechanical facts are missing. No firmware, manufacturing release, purchasing quote, or fit-validated enclosure is claimed. Do not connect or charge a LiPo. This report records static source checks, not physical validation.
+Essential electrical and mechanical facts are missing. The user subsequently authorized off-device firmware integration: [source and instructions](../firmware/README.md), [build/test report](../validation/firmware-build.md). This supersedes the earlier firmware-development stop only. No manufacturing release, purchasing quote, fit-validated enclosure or physical firmware validation is claimed. Do not connect or charge a LiPo.
 
 Audited hardware: published main `189a015661a85ac8eb8ef63388d75853963c7e81`, integrated into local main by merge `a56bbb4411107213521297a7a8d392b2294f4fa6`. The existing local commit was preserved. No hardware source changes were made.
 
@@ -74,20 +74,20 @@ $kicad = "C:\Program Files\KiCad\10.0\bin\kicad-cli.exe"
 
 No hardware source was edited to suppress warnings. Manual net extraction establishes intended mappings, not an all-clear or native schematic/PCB parity.
 
-Firmware compilation/flashing/display/button/ADC tests: NOT RUN. Gerber export/alignment/drill verification: NOT RUN. CAD interference/fit checks: NOT RUN. Physical power, charging, boot, thermal and battery tests: NOT RUN.
+Firmware target compilation and native debounce/scheduling/framebuffer/driver tests: PASS; see the build report for versions, sizes, warning and limitations. Flashing/physical display/button/ADC tests: NOT RUN. Gerber export/alignment/drill verification: NOT RUN. CAD interference/fit checks: NOT RUN. Physical power, charging, boot, thermal and battery tests: NOT RUN.
 
 ## Forge checklist
 
 | Requirement | Status | Evidence / gap |
 |---|---|---|
-| 1 Functional firmware in repository | FAIL | No implemented/build-tested project |
+| 1 Functional firmware in repository | UNVERIFIED | Firmware source integrated and target-build tested; physical operation not validated |
 | 2 Direct purchase link for every BOM item | FAIL | Purchasing identification incomplete |
 | 3 Quantities, unit and total USD costs | FAIL | Verified costs/totals absent |
 | 4 PCB and applicable printing costs | FAIL | Quotes absent; enclosure undefined |
 | 5 Committed Gerbers and drills | FAIL | No generated manufacturing set |
 | 6 Editable complete mechanical CAD | FAIL | No native assembly |
 | 7 Accurate PCB/display/battery integration | UNVERIFIED | Required geometry/pack missing |
-| 8 README motivation, assembly and flashing | FAIL | Motivation exists; safe assembly/build instructions blocked |
+| 8 README motivation, assembly and flashing | FAIL | Motivation/build/conditional flashing documented; final safe assembly remains blocked |
 | 9 Authentic project cover photograph/render | PASS | Existing tracked PCB render inspected against project layout and linked at README top; not a physical prototype or full assembly; Forge acceptance not adjudicated |
 
 This is a blocked audit milestone, not Forge approval or a completed approval sprint.

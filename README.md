@@ -8,11 +8,11 @@ KeyChan is a compact, custom-built keychain centred around a colour e-paper disp
 
 I'm developing the hardware from the PCB up. The current design uses a Seeed Studio XIAO ESP32-C3, a Waveshare Spectra 6 e-paper module, two tactile buttons and a rechargeable LiPo battery.
 
-> **Project status:** Routed, but blocked before implementation and fabrication release. KiCad 10.0.2 reports 0 DRC errors, 2 footprint warnings and 0 unconnected pads; ERC reports 0 errors and 2 warnings, including an unconnected wire endpoint. These are not clean checks or proof of schematic/PCB parity. The board has not been manufactured or physically validated. See the retained [ERC](KeyChan/validation/kicad-erc.rpt) and [DRC](KeyChan/validation/kicad-drc.rpt) reports.
+> **Project status:** Routed; development firmware is implemented and target-build tested, but fabrication and hardware validation remain blocked. KiCad 10.0.2 reports 0 DRC errors, 2 footprint warnings and 0 unconnected pads; ERC reports 0 errors and 2 warnings, including an unconnected wire endpoint. These are not clean checks or proof of schematic/PCB parity. The board has not been manufactured or physically validated. See the retained [ERC](KeyChan/validation/kicad-erc.rpt) and [DRC](KeyChan/validation/kicad-drc.rpt) reports.
 
 ## Audit and build status
 
-The [31 December audit and Forge checklist](KeyChan/docs/forge-audit-2026-12-31.md) records the actual GPIO map, battery divider, source discrepancies and required evidence. **Implementation is paused at the essential-information gate. Do not connect or charge a LiPo or order this PCB as a released design.**
+The [31 December audit and Forge checklist](KeyChan/docs/forge-audit-2026-12-31.md) records the actual GPIO map, battery divider, source discrepancies and required evidence. **Off-device firmware development has resumed; electrical and mechanical release gates remain open. Do not connect or charge a LiPo or order this PCB as a released design.**
 
 ### Assembly
 
@@ -20,7 +20,17 @@ A safe final assembly procedure is not available yet. J1 is nine exposed solder 
 
 ### Firmware and flashing
 
-There is currently no functional firmware or build configuration in this repository. No compilation, flashing, button, display or battery-monitoring test has been performed. The [official Waveshare ESP32 example](https://github.com/waveshareteam/1.54inch_e-Paper_E/tree/c47e06cfe0e156e765216183837ad49ad8538c02/example/ESP32) is the driver reference, not a ready-to-flash KeyChan build: its default GPIOs differ. Build and flashing instructions will accompany the verified port; no unsupported `idf.py` command is presented as working.
+The [firmware project](KeyChan/firmware/README.md) integrates a pinned subset of Waveshare’s official SKU35486 driver with KeyChan’s audited GPIO map. It renders an original text page and six-color test page, reads both debounced buttons, coalesces update requests, limits refreshes to at least 180 seconds after each completed attempt, and adds finite BUSY timeouts and USB serial diagnostics. The initial page waits 180 seconds after boot. MODE selects a page; ACTION requests an update.
+
+Build from the repository root using Arduino CLI and ESP32 core **3.3.11**:
+
+```powershell
+arduino-cli compile --fqbn esp32:esp32:XIAO_ESP32C3:CDCOnBoot=default --warnings all --build-path KeyChan/firmware/.build/target KeyChan/firmware/KeyChanDemo
+```
+
+USB CDC must be enabled because GPIO20/21 are display pins, not available for UART logging. See the [firmware README](KeyChan/firmware/README.md) for dependencies, conditional flashing instructions and operation, [upstream attribution](KeyChan/firmware/UPSTREAM.md), and [build/test report](KeyChan/validation/firmware-build.md).
+
+Target compilation and native logic/driver tests have passed; no flashing or physical display/button test has been performed. READY means BUSY waits completed, not proof of a visible image or even a connected display. Battery metering, BLE, MCU deep sleep and daily/storage refresh automation are not implemented.
 
 ### Manufacturing and mechanical files
 
