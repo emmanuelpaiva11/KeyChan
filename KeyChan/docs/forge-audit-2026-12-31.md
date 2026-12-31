@@ -36,7 +36,7 @@ Evidence: [PCB](../hardware/KeyChan_v1_redesign.kicad_pcb), lines 1480–1622, 2
 - XIAO footprint library identifiers differ in case. Project metadata references missing `my epaper display pcb.kicad_sch`; schematic and project basenames differ. Native schematic/PCB parity is not established.
 - No separate TP4056 exists in the current design. Obsolete local/generated SuperMini/TP4056 libraries are not validated parts and must not be reused.
 - The [BOM sourcing pass](bom-sourcing.md) adds exact product links for seven of eight purchased component types, with proposed MPNs clearly distinguished from qualified fits. BAT1 now has an owner-selected WLY402035 seller link, replacing the former 253030 target; battery qualification remains incomplete. USD costs, PCB and enclosure fabrication quotes are absent.
-- At the audited hardware revision, firmware and manufacturing/mechanical exports were absent. Firmware is now included, but there is still no Gerber/drill set, native mechanical assembly or STEP export.
+- At the audited hardware revision, firmware and manufacturing/mechanical exports were absent. Firmware and a [user-supplied Gerber/drill set](../manufacturing/gerbers/README.md) are now included. The export source PCB differs from the repository PCB; source parity and fabrication release remain unverified. A native mechanical assembly and validated STEP exports are still absent.
 
 ## Verified geometry and missing fit data
 
@@ -84,7 +84,7 @@ Firmware target compilation and native debounce/scheduling/framebuffer/driver te
 | 2 Direct purchase link for every BOM item | Incomplete | All eight electronic component types have assigned links, including the owner-selected BAT1; battery qualification remains incomplete. Fabrication/mechanical/termination purchases remain undefined; see [sourcing notes](bom-sourcing.md) |
 | 3 Quantities, unit and total USD costs | FAIL | Verified costs/totals absent |
 | 4 PCB and applicable printing costs | FAIL | Quotes absent; enclosure undefined |
-| 5 Committed Gerbers and drills | FAIL | No generated manufacturing set |
+| 5 Committed Gerbers and drills | Files present; source parity unverified | Seven supplied Gerbers, two drill files and job metadata imported; see [CAM checks and source drift](../manufacturing/gerbers/README.md). Not a manufacturing release |
 | 6 Editable complete mechanical CAD | FAIL | No native assembly |
 | 7 Accurate PCB/display/battery integration | Not validated | Required geometry/pack missing |
 | 8 README motivation, assembly and flashing | FAIL | Motivation/build/conditional flashing documented; final safe assembly remains blocked |
